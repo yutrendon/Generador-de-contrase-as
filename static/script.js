@@ -1,0 +1,1 @@
+console.log("Password Guardian iniciado");

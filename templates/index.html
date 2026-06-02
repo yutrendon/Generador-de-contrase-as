@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Password Guardian</title>
+
+<link rel="stylesheet"href="/static/style.css">
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<h1>🔐 Contraseñas</h1>
+
+<p class="subtitulo">
+Generador y validador de contraseñas seguras
+</p>
+
+<div class="card">
+
+<h2>Generar Contraseñas</h2>
+
+<form action="/generar" method="post">
+
+<input
+type="text"
+name="palabras"
+placeholder="Ingresa de 1 a 3 palabras"
+required>
+
+<button type="submit">
+Generar
+</button>
+
+</form>
+
+{% if sugerencias %}
+
+<div class="resultado">
+
+<h3>Contraseñas sugeridas:</h3>
+
+{% for p in sugerencias %}
+<p>{{ p }}</p>
+{% endfor %}
+
+</div>
+
+{% endif %}
+
+</div>
+
+<div class="card">
+
+<h2>Validar Contraseña</h2>
+
+<form action="/validar" method="post">
+
+<input
+type="text"
+name="password"
+placeholder="Ingresa una contraseña"
+required>
+
+<button type="submit">
+Validar
+</button>
+
+</form>
+
+{% if nivel %}
+
+<div class="resultado">
+
+<h3>Nivel de Seguridad: {{ nivel }}</h3>
+
+{% if errores %}
+
+<ul>
+
+{% for error in errores %}
+<li>{{ error }}</li>
+{% endfor %}
+
+</ul>
+
+{% else %}
+
+<p class="segura">
+✅ Contraseña segura
+</p>
+
+{% endif %}
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</body>
+</html>
